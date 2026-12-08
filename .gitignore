@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Data (download separately, see README)
+data/*
+!data/.gitkeep
+
+# Secrets
+.env
+.streamlit/secrets.toml

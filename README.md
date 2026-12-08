@@ -12,8 +12,22 @@ Unplanned downtime is one of the biggest costs in a factory. Maintenance teams i
 ## Data
 [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) (UCI Machine Learning Repository): 10,000 rows of synthetic machine data — air/process temperature, rotational speed, torque, tool wear, and failure type.
 
+## First findings (v0)
+- 3.39% of runs end in failure (339 of 10,000) · no missing values
+- Most common causes: heat dissipation (115), overstrain (98), power (95)
+- Failures cluster at **high torque + low speed** and at **very high speed + low torque**
+- Failure rate jumps from ~2% to **over 20%** once tool wear passes 220 min
+
+| | |
+|---|---|
+| ![Failure types](reports/figures/01_failure_types.png) | ![Torque vs speed](reports/figures/02_torque_vs_speed.png) |
+
+![Failure rate by tool wear](reports/figures/03_failure_rate_by_tool_wear.png)
+
+Reproduce: `python src/eda.py`
+
 ## Roadmap
-- [ ] **v0** · load data, explore it, 3 key charts (EDA)
+- [x] **v0** · load data, explore it, 3 key charts (EDA)
 - [ ] SQL queries for failure analysis
 - [ ] Baseline failure-prediction model (scikit-learn) · measure recall / precision
 - [ ] Interactive dashboard (Streamlit) · deployed online

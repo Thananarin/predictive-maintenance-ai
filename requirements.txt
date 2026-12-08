@@ -1,4 +1,4 @@
-pandas
+pandas==2.3.3  # pandas 3.x DLLs are blocked by Windows Smart App Control on this machine
 matplotlib
 scikit-learn
 streamlit
